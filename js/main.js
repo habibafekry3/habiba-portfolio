@@ -9,9 +9,6 @@
   const projectRevealObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); projectRevealObserver.unobserve(entry.target); } }), { threshold: 0.12, rootMargin: '0px 0px -30px 0px' })
     : null;
-  const testimonialRevealObserver = 'IntersectionObserver' in window
-    ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); testimonialRevealObserver.unobserve(entry.target); } }), { threshold: 0.12, rootMargin: '0px 0px -24px 0px' })
-    : null;
 
   function applyTranslations() {
     document.documentElement.lang = language;
@@ -31,7 +28,6 @@
     if (activeProjectId && $('#project-dialog').open) openProject(activeProjectId);
     if (lightboxProject && $('#screenshot-dialog').open) updateLightbox();
     renderAboutWork();
-    renderTestimonials();
     renderTrainingCourses();
     updatePersonalData();
   }
@@ -95,91 +91,6 @@
         card.append(link);
       }
       container.append(card);
-    });
-  }
-
-  function renderTestimonials() {
-    const container = $('#testimonials-grid');
-    if (!container) return;
-    $$('.testimonial-card', container).forEach(card => testimonialRevealObserver?.unobserve(card));
-    container.replaceChildren();
-    const getText = value => typeof value === 'string' ? value : (value?.[language] || value?.en || '');
-    const testimonials = (window.TESTIMONIALS || []).filter(item =>
-      !item.isPlaceholder && getText(item.quote).trim() && getText(item.reviewerName).trim()
-      && getText(item.reviewerRole).trim() && getText(item.organization).trim()
-    );
-
-    if (!testimonials.length) {
-      const placeholder = document.createElement('article');
-      placeholder.className = 'testimonial-card testimonial-placeholder reveal';
-      placeholder.setAttribute('role', 'note');
-      const mark = document.createElement('span');
-      mark.className = 'testimonial-quote-mark';
-      mark.setAttribute('aria-hidden', 'true');
-      mark.textContent = '“';
-      const label = document.createElement('p');
-      label.className = 'testimonial-placeholder-label';
-      label.textContent = t('testimonials.placeholderLabel');
-      const message = document.createElement('p');
-      message.className = 'testimonial-placeholder-message';
-      message.textContent = t('testimonials.placeholder');
-      placeholder.append(mark, label, message);
-      container.append(placeholder);
-      if (!testimonialRevealObserver || placeholder.getBoundingClientRect().top < innerHeight * .9) placeholder.classList.add('is-visible');
-      else testimonialRevealObserver.observe(placeholder);
-      return;
-    }
-
-    testimonials.forEach(item => {
-      const card = document.createElement('article');
-      card.className = 'testimonial-card reveal';
-      const mark = document.createElement('span');
-      mark.className = 'testimonial-quote-mark';
-      mark.setAttribute('aria-hidden', 'true');
-      mark.textContent = '“';
-      const quote = document.createElement('blockquote');
-      quote.textContent = getText(item.quote);
-      const reviewer = document.createElement('div');
-      reviewer.className = 'testimonial-reviewer';
-      if (item.profileImage) {
-        const image = document.createElement('img');
-        image.className = 'testimonial-avatar';
-        image.src = item.profileImage;
-        image.alt = getText(item.reviewerName);
-        image.loading = 'lazy';
-        image.decoding = 'async';
-        reviewer.append(image);
-      }
-      const identity = document.createElement('div');
-      identity.className = 'testimonial-identity';
-      const name = document.createElement('strong');
-      name.textContent = getText(item.reviewerName);
-      const role = document.createElement('span');
-      role.textContent = getText(item.reviewerRole);
-      const organization = document.createElement('span');
-      organization.className = 'testimonial-organization';
-      organization.textContent = getText(item.organization);
-      identity.append(name, role, organization);
-      reviewer.append(identity);
-      if (item.linkedInUrl) {
-        try {
-          const url = new URL(item.linkedInUrl);
-          if (url.protocol === 'https:' && /(^|\.)linkedin\.com$/i.test(url.hostname)) {
-            const link = document.createElement('a');
-            link.className = 'testimonial-linkedin';
-            link.href = url.href;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.textContent = 'in';
-            link.setAttribute('aria-label', `${getText(item.reviewerName)} — LinkedIn`);
-            reviewer.append(link);
-          }
-        } catch { /* Ignore invalid optional profile links. */ }
-      }
-      card.append(mark, quote, reviewer);
-      container.append(card);
-      if (!testimonialRevealObserver || card.getBoundingClientRect().top < innerHeight * .9) card.classList.add('is-visible');
-      else testimonialRevealObserver.observe(card);
     });
   }
 

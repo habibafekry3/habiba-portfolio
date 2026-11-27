@@ -10,6 +10,31 @@ window.PROJECTS = [
 
 // Project presentation data. Add only real, optimized screenshot paths here.
 window.PROJECTS.forEach(project => { if (!Array.isArray(project.screenshots)) project.screenshots = []; });
+const projectScreenshot = (src, en, ar) => ({ src, alt: { en, ar }, caption: { en, ar } });
+window.PROJECTS.find(project => project.id === "floraste").screenshots = [
+  projectScreenshot("assets/images/projects/floraste/sign-up.jpg", "Floraste sign-up screen", "شاشة إنشاء الحساب في فلوراست"),
+  projectScreenshot("assets/images/projects/floraste/home.jpg", "Floraste home screen", "الشاشة الرئيسية في فلوراست"),
+  projectScreenshot("assets/images/projects/floraste/shopping.jpg", "Floraste shopping screen", "شاشة التسوق في فلوراست")
+];
+window.PROJECTS.find(project => project.id === "connectme").screenshots = [
+  projectScreenshot("assets/images/projects/connectme/authentication.jpg", "ConnectMe authentication screen", "شاشة تسجيل الدخول في كونكت مي"),
+  projectScreenshot("assets/images/projects/connectme/home-feed.jpg", "ConnectMe community home feed", "خلاصة المجتمع الرئيسية في كونكت مي"),
+  projectScreenshot("assets/images/projects/connectme/user-profile.jpg", "ConnectMe user profile", "الملف الشخصي للمستخدم في كونكت مي"),
+  projectScreenshot("assets/images/projects/connectme/create-post.jpg", "ConnectMe create-post dialog", "نافذة إنشاء منشور في كونكت مي"),
+  projectScreenshot("assets/images/projects/connectme/community-map.jpg", "ConnectMe community map", "خريطة المجتمع في كونكت مي")
+];
+window.PROJECTS.find(project => project.id === "streetbite").screenshots = [
+  projectScreenshot("assets/images/projects/streetbite/authentication.jpg", "StreetBite sign-in screen", "شاشة تسجيل الدخول في ستريت بايت"),
+  projectScreenshot("assets/images/projects/streetbite/sign-up.jpg", "StreetBite sign-up screen", "شاشة إنشاء الحساب في ستريت بايت"),
+  projectScreenshot("assets/images/projects/streetbite/home.jpg", "StreetBite home screen", "الشاشة الرئيسية في ستريت بايت"),
+  projectScreenshot("assets/images/projects/streetbite/favorites.jpg", "StreetBite favorites screen", "شاشة المفضلة في ستريت بايت"),
+  projectScreenshot("assets/images/projects/streetbite/cart.jpg", "StreetBite cart screen", "شاشة سلة التسوق في ستريت بايت"),
+  projectScreenshot("assets/images/projects/streetbite/orders.jpg", "StreetBite orders screen", "شاشة الطلبات في ستريت بايت"),
+  projectScreenshot("assets/images/projects/streetbite/profile.jpg", "StreetBite profile screen", "شاشة الملف الشخصي في ستريت بايت"),
+  projectScreenshot("assets/images/projects/streetbite/vendors.jpg", "StreetBite vendors map", "خريطة المتاجر في ستريت بايت"),
+  projectScreenshot("assets/images/projects/streetbite/home-arabic.jpg", "StreetBite home screen in Arabic", "الشاشة الرئيسية في ستريت بايت باللغة العربية"),
+  projectScreenshot("assets/images/projects/streetbite/home-dark.jpg", "StreetBite home screen in dark theme", "الشاشة الرئيسية في ستريت بايت بالمظهر الداكن")
+];
 Object.assign(window.PROJECTS.find(project => project.id === "qabas"), {
   featureHeading: { en: "Implemented Functionality", ar: "الوظائف المنفذة" },
   features: {

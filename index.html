@@ -11,6 +11,7 @@
   <meta property="og:description" content="Building ideas into meaningful experiences.">
   <meta property="og:type" content="website">
   <title>Habiba Fekry — Flutter Developer</title>
+  <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -19,10 +20,10 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/typography.css">
   <script src="js/personal-data.js" defer></script>
   <script src="js/translations.js" defer></script>
   <script src="js/projects.js" defer></script>
-  <script src="js/testimonials.js" defer></script>
   <script src="js/theme.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -31,15 +32,15 @@
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="site-header" id="top">
     <nav class="nav shell" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Habiba Fekry home"><span
-          class="brand-mark">H<span>.</span></span><span>habiba<span class="brand-last">fekry</span></span></a>
+      <a class="brand" href="#home" aria-label="Habiba Fekry home"><img class="brand-mark"
+          src="assets/images/brand/logo.png" alt=""><span class="brand-wordmark">HABIBA FEKRY</span></a>
       <button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false"
         aria-controls="nav-links"><span></span><span></span></button>
       <div class="nav-links" id="nav-links">
         <a href="#home" class="nav-link active" data-i18n="nav.home">Home</a><a href="#about" class="nav-link"
           data-i18n="nav.about">About</a><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a><a
-          href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a><a href="#journey" class="nav-link"
-          data-i18n="nav.journey">Journey</a><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+          href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a><a href="#contact" class="nav-link"
+          data-i18n="nav.contact">Contact</a>
         <div class="nav-tools"><button class="text-control" id="language-toggle"
             aria-label="Switch language">عربي</button><button class="icon-button theme-toggle" id="theme-toggle"
             aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☼</span></button></div>
@@ -403,44 +404,6 @@
         <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
       </div>
     </section>
-    <section class="section shell" id="journey">
-      <div class="journey-grid">
-        <div class="section-heading reveal">
-          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="journey.eyebrow">The learning
-              continues</span></p>
-          <h2 data-i18n="journey.title">A journey of <span class="accent">curiosity.</span></h2>
-          <p class="section-intro" data-i18n="journey.intro">Every project is another opportunity to learn, refine, and
-            grow as a developer.</p>
-        </div>
-        <div class="timeline reveal">
-          <article class="timeline-item"><span class="timeline-marker"></span>
-            <p class="timeline-label" data-i18n="journey.training">Training</p>
-            <h3>ACC x Sprints Flutter Boot Camp</h3>
-            <p data-i18n="journey.description">A 192-hour Flutter training program focused on developing practical
-              Flutter application development skills.</p>
-            <div class="timeline-tags"><span>Flutter</span><span>Dart</span><span>192 hours</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="philosophy-section">
-      <div class="shell philosophy-inner reveal"><span class="quote-mark">“</span>
-        <p class="eyebrow" data-i18n="philosophy.eyebrow">What I believe</p>
-        <blockquote data-i18n="philosophy.quote">I believe great applications are built through the balance of
-          thoughtful design, clean architecture, and meaningful user experiences.</blockquote><span
-          class="philosophy-line"></span><span class="philosophy-signature">Habiba Fekry</span>
-      </div>
-    </section>
-    <section class="section shell testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
-      <div class="section-heading reveal">
-        <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="testimonials.eyebrow">Kind words</span>
-        </p>
-        <h2 id="testimonials-title" data-i18n="testimonials.title">Testimonials</h2>
-        <p class="section-intro" data-i18n="testimonials.intro">Feedback will be shared here once I have real
-          testimonials and permission to publish them.</p>
-      </div>
-      <div class="testimonials-grid" id="testimonials-grid" aria-live="polite"></div>
-    </section>
     <section class="section shell contact-section" id="contact">
       <div class="contact-grid">
         <div class="section-heading reveal">
@@ -499,9 +462,9 @@
     </section>
   </main>
   <footer class="site-footer">
-    <div class="shell footer-inner"><a class="brand footer-brand" href="#home"><span
-          class="brand-mark">H<span>.</span></span><span>habiba<span class="brand-last">fekry</span><small
-            data-i18n="footer.role">Flutter Developer</small></span></a>
+    <div class="shell footer-inner"><a class="brand footer-brand" href="#home" aria-label="Habiba Fekry home"><img
+          class="brand-mark" src="assets/images/brand/logo.png" alt=""><span class="footer-brand-copy"><span
+            class="brand-wordmark">HABIBA FEKRY</span><small data-i18n="footer.role">Flutter Developer</small></span></a>
       <p data-i18n="footer.message">Building ideas into meaningful experiences.</p>
       <div class="footer-right">
         <div class="footer-social"><a data-social="github" href="#contact" target="_blank" rel="noreferrer">GitHub
